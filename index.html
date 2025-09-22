@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Terminal Simulation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container-fluid vh-100 d-flex align-items-center justify-content-center" style="margin-top: 2rem;">
+    <div class="pos-terminal">
+      <!-- Header -->
+      <div class="terminal-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-credit-card me-2"></i>
+            <span class="fw-bold">POS Terminal</span>
+          </div>
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            <small>ONLINE</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction Form -->
+      <div class="terminal-body">
+        <form id="transactionForm">
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="merchantNumber" class="form-label">Merchant Number</label>
+              <input type="text" class="form-control terminal-input" id="merchantNumber" 
+                     value="MCH-20250918-001" readonly>
+            </div>
+
+            <div class="col-12">
+              <label for="amount" class="form-label">Amount (₦)</label>
+              <input type="number" class="form-control terminal-input" id="amount" 
+                     value="8400000.50" step="0.01" required>
+            </div>
+
+            <div class="col-6" style="display:none;">
+              <label for="status" class="form-label">Status</label>
+              <select class="form-select terminal-input" id="status" required>
+                <option value="success" selected>Success</option>
+                <option value="failed">Failed</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+
+            <div class="col-6">
+              <label for="terminalNumber" class="form-label">Terminal Number</label>
+              <input type="text" class="form-control terminal-input" id="terminalNumber" 
+                     value="T123456" readonly>
+            </div>
+
+            <div class="col-12">
+              <label for="transactionType" class="form-label">Transaction Type</label>
+              <select class="form-select terminal-input" id="transactionType" required>
+                <option value="Withdrawal" selected>Withdrawal</option>
+                <option value="Deposit">Deposit</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Balance Inquiry">Balance Inquiry</option>
+                <option value="Purchase">Purchase</option>
+              </select>
+            </div>
+
+            <div class="col-12" style="display:none;">
+              <label for="location" class="form-label">Location</label>
+              <input type="text" class="form-control terminal-input" id="location" 
+                     value="Lagos, Nigeria">
+            </div>
+
+            <div class="col-6">
+              <label for="issuingBank" class="form-label">Issuing Bank</label>
+              <select class="form-select terminal-input" id="issuingBank" required>
+                <option value="GTBank" selected>GTBank</option>
+                <option value="Access Bank">Access Bank</option>
+                <option value="First Bank">First Bank</option>
+                <option value="UBA">UBA</option>
+                <option value="Zenith Bank">Zenith Bank</option>
+                <option value="Fidelity Bank">Fidelity Bank</option>
+              </select>
+            </div>
+
+            <!-- <div class="col-6" style="display: none;">
+              <label for="ptspCharge" class="form-label">PTSP Charge (₦)</label>
+              <input type="number" class="form-control terminal-input" id="ptspCharge" 
+                     value="50.25" step="0.01" required>
+            </div> -->
+          </div>
+
+          <div class="terminal-actions mt-4">
+            <button type="button" class="btn btn-outline-light me-2" id="generateBtn">
+              <i class="fas fa-sync-alt me-1"></i> Generate New
+            </button>
+            <button type="submit" class="btn btn-success flex-fill" id="processBtn">
+              <i class="fas fa-paper-plane me-1"></i> Process Transaction
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Transaction Details -->
+      <div class="terminal-footer">
+        <div class="transaction-info">
+          <div class="row g-2 small">
+            <div class="col-6"><strong>Ref:</strong> <span id="displayRef">-</span></div>
+            <div class="col-6"><strong>Time:</strong> <span id="displayTime">-</span></div>
+            <div class="col-12"><strong>Payment Ref:</strong> <span id="displayPaymentRef">-</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Response Modal -->
+    <div class="modal fade" id="responseModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title">Transaction Response</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="response-status mb-3">
+              <span id="responseStatus" class="badge fs-6">Processing...</span>
+            </div>
+            <div class="payload-section mb-3">
+              <h6>Sent Payload:</h6>
+              <pre id="sentPayload" class="bg-secondary p-3 rounded small"></pre>
+            </div>
+            <div class="response-section">
+              <h6>API Response:</h6>
+              <pre id="apiResponse" class="bg-secondary p-3 rounded small"></pre>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
